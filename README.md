@@ -1,2 +1,2 @@
-# Springboot-codeql
+# Springboot-codeq
 codeql implementation
