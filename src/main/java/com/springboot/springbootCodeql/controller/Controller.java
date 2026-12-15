@@ -57,11 +57,6 @@ public class Controller {
         return employeeService.runSystemCommand(host);
     }
 
-    // VULNERABLE 3: Path Traversal - user input used directly in file path
-    @GetMapping("/file")
-    public String readFile(@RequestParam String filename) throws IOException {
-        return employeeService.readFile(filename);
-    }
 
     // VULNERABLE 4: SSRF - user controls the URL the server requests
     @GetMapping("/fetch")
