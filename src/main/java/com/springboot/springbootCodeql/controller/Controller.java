@@ -57,7 +57,12 @@ public class Controller {
         return employeeService.runSystemCommand(host);
     }
 
-
+    // Cross-Site Scripting (CWE-79)
+    @GetMapping(value = "/hello", produces = "text/html")
+    public String hello(@RequestParam String name) {
+        return "<html>Hello " + name + "</html>";
+    }
+    
     // VULNERABLE 4: SSRF - user controls the URL the server requests
     @GetMapping("/fetch")
     public String fetch(@RequestParam String url) {
